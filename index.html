@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scooter Lviv | Оренда самокатів</title>
+    
+    <!-- Стилі карти Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Іконки FontAwesome (для значків) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Шрифт Inter (Google Fonts) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Твій файл стилів -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Навігація -->
+    <nav class="navbar">
+        <div class="brand">
+            <i class="fa-solid fa-bolt brand-icon"></i>
+            <span>Scooter<span class="highlight">UA</span></span>
+        </div>
+        <div class="user-balance">
+            <!-- Початковий баланс 400 грн -->
+            <span id="balance-display">400.00</span> ₴
+            <i class="fa-solid fa-wallet"></i>
+        </div>
+    </nav>
+
+    <!-- Головна частина -->
+    <main>
+        <!-- Секція карти -->
+        <section class="map-container">
+            <div id="map"></div>
+            <div class="map-overlay-controls">
+                <button class="btn-qr" onclick="openQRModal()">
+                    <i class="fa-solid fa-qrcode"></i> Сканувати
+                </button>
+            </div>
+        </section>
+
+        <!-- Секція списку -->
+        <section class="scooter-list-section">
+            <div class="section-header">
+                <h2>Самокати поруч</h2>
+                <div class="filters">
+                    <button class="filter-btn active" onclick="filterScooters('all', this)">Всі</button>
+                    <button class="filter-btn" onclick="filterScooters('available', this)">Вільні</button>
+                </div>
+            </div>
+            
+            <div class="grid" id="scooter-grid">
+                <!-- Картки додаються сюди автоматично через JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальне вікно: ОРЕНДА -->
+    <div id="modal-rent" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal-rent')">&times;</span>
+            <div class="modal-icon"><i class="fa-solid fa-unlock-keyhole"></i></div>
+            
+            <h3 id="rent-title">Оренда самоката</h3>
+            <p id="rent-desc">Інформація про тариф...</p>
+            
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeModal('modal-rent')">Скасувати</button>
+                <button class="btn-primary" id="confirm-rent-btn">Почати поїздку</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальне вікно: QR -->
+    <div id="modal-qr" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal-qr')">&times;</span>
+            <div class="qr-scanner-mock">
+                <div class="scan-line"></div>
+                <i class="fa-solid fa-camera"></i>
+            </div>
+            <h3>Сканування QR</h3>
+            <p>Введіть ID самоката вручну (для тесту):</p>
+            <div class="input-group">
+                <input type="number" id="qr-input" placeholder="Наприклад: 1001">
+                <button class="btn-primary" onclick="processQR()" style="max-width: 60px;">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ВАЖЛИВО: Блок для спливаючих повідомлень (Toast) -->
+    <!-- Саме цей блок замінює старі alert() вікна -->
+    <div id="toast" class="toast">Повідомлення</div>
+
+    <footer>
+        <p>Developed by <strong>Kukliak Artem</strong> &copy; 2025</p>
+    </footer>
+
+    <!-- Скрипти -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
